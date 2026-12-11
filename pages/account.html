@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src https: http://127.0.0.1:* http://localhost:*; frame-src https://maps.google.com https://www.google.com; form-action 'none'; base-uri 'none'">
   <title>Il tuo profilo | Efficient Parking</title>
   <link rel="icon" href="../assets/images/icon/favicon.ico">
   <link rel="stylesheet" href="../assets/css/main/modern.css">
@@ -11,10 +13,10 @@
 </head>
 <body class="account-page">
   <header class="header account-header">
-    <a class="brand" href="../index.html" aria-label="Efficient Parking, home"><img src="../assets/images/main-logo.png" alt="Efficient Parking"></a>
+    <a class="brand" href="../index.html" data-leave-account aria-label="Efficient Parking, home"><img src="../assets/images/main-logo.png" alt="Efficient Parking"></a>
     <nav class="navigation account-navigation" aria-label="Navigazione profilo">
-      <a href="#sec-019d">Dati utente</a><a href="#sec-dd7a">Contatore</a><a href="#sec-c8b8">Mappa</a><a href="#sec-dd7">Pagamento</a>
-      <a class="button button-small logout-link" id="logout" href="login.html">Esci</a>
+      <a href="#sec-019d">Dati utente</a><a href="#sec-dd7a">Contatore</a><a href="#sec-c8b8">Mappa</a><a href="#sec-dd7">Riepilogo</a>
+      <a class="button button-small logout-link" id="logout" href="login.html" data-leave-account>Esci</a>
     </nav>
     <button class="language-toggle" type="button" aria-label="Switch to English">EN</button>
   </header>
@@ -22,6 +24,7 @@
     <section class="dashboard-section profile-section" id="sec-019d">
       <div class="account-wrap">
         <div class="section-intro"><p class="eyebrow">Il tuo profilo</p><h1>Dati utente</h1><p>Le informazioni del tuo parcheggio, raccolte in un solo posto.</p></div>
+        <p id="accountNotice" role="status" hidden></p>
         <div class="data-grid">
           <article class="data-card"><span class="card-icon" aria-hidden="true">01</span><p class="card-label">Targa</p><p class="card-value" id="targa">—</p></article>
           <article class="data-card"><span class="card-icon" aria-hidden="true">02</span><p class="card-label">Parcheggio</p><p class="card-value" id="parcheggio">—</p></article>
@@ -47,38 +50,21 @@
     </section>
     <section class="dashboard-section payment-section" id="sec-dd7">
       <div class="account-wrap">
-        <div class="section-intro"><p class="eyebrow">Riepilogo</p><h2>Pagamento</h2></div>
+        <div class="section-intro"><h2>Riepilogo della sosta</h2></div>
         <div class="payment-grid">
           <article class="payment-card"><p class="card-label">Data di uscita</p><p class="payment-value" id="uscita">—</p></article>
           <article class="payment-card"><p class="card-label">Tempo trascorso</p><p class="payment-value" id="durata">—</p></article>
-          <article class="payment-card"><p class="card-label">Costo</p><p class="payment-value" id="costo">—</p></article>
         </div>
-        <div class="paypal-panel"><div id="paypal-button-container"></div></div>
       </div>
     </section>
   </main>
   <footer class="account-footer">
     <div class="account-wrap footer-row">
-      <a class="footer-home" href="../index.html">Torna al sito ↗</a>
+      <a class="footer-home" href="../index.html" data-leave-account>Torna al sito ↗</a>
     </div>
   </footer>
-  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=EUR" data-sdk-integration-source="button-factory"></script>
+  <script src="../assets/js/api.js"></script>
   <script src="../assets/js/account.js"></script>
   <script src="../assets/js/language.js" defer></script>
-  <script>
-    if (window.paypal) {
-      paypal.Buttons({
-        style: { shape: 'rect', color: 'black', layout: 'vertical', label: 'paypal' },
-        createOrder: function(data, actions) {
-          return actions.order.create({ purchase_units: [{ description: 'Pagamento', amount: { currency_code: 'EUR', value: 18 } }] });
-        },
-        onApprove: function(data, actions) {
-          return actions.order.capture().then(function(details) {
-            alert('Transaction completed by ' + details.payer.name.given_name + '!');
-          });
-        }
-      }).render('#paypal-button-container');
-    }
-  </script>
 </body>
 </html>

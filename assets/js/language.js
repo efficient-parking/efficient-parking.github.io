@@ -1,5 +1,11 @@
 (() => {
   const translations = {
+    'Crea il tuo account': 'Create your account',
+    'Richiedi il codice usando l’indirizzo email associato alla tua targa.': 'Request a code using the email address linked to your license plate.',
+    'Invia codice via email': 'Send code by email',
+    'Codice di registrazione': 'Registration code', 'Almeno 12 caratteri': 'At least 12 characters',
+    'Rivolgiti al gestore del parcheggio per reimpostare la password.': 'Contact the parking operator to reset your password.',
+    'Riepilogo della sosta': 'Parking summary',
     'Menu': 'Menu', 'Informazioni': 'About', 'Scarica ora': 'Download', 'Supporto': 'Support', 'Accedi': 'Log in',
     'Parcheggiare, con semplicità': 'Parking, made simple', 'Tutto quello che ti serve': 'Everything you need',
     'Design Semplice': 'Simple design', 'Abbiamo creato un design semplice che ti permetta di completare le operazioni di pagamento velocemente.': 'We created a simple design so you can complete payments quickly.',
@@ -81,6 +87,7 @@
       description.content = english ? 'Efficient Parking: the fastest and easiest way to park, using only your smartphone or computer.' : italianDescription;
     }
     localStorage.setItem('epLanguage', language);
+    document.dispatchEvent(new Event('epLanguageChanged'));
   }
 
   document.querySelectorAll('.language-toggle').forEach((button) => {
